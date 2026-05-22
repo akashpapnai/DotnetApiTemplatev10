@@ -1,0 +1,10 @@
+/bin
+/obj
+/Debug
+/Release
+/.vs
+/.idea
+appsettings.json
+/Logs
+/Migrations
+appsettings.Production.json
