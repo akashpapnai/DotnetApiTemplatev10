@@ -1,7 +1,7 @@
-using QrKawach.Interfaces.v1;
-using QrKawach.Services.v1;
+using DotnetApiTemplatev10.Interfaces.v1;
+using DotnetApiTemplatev10.Services.v1;
 
-namespace qr_kawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class ServiceCollectionExtensions
     {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace QrKawach.Models
+namespace DotnetApiTemplatev10.Models
 {
     public class RefreshToken
     {

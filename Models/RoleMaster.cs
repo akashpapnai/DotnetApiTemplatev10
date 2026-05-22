@@ -1,4 +1,4 @@
-namespace qr_kawach.Models
+namespace DotnetApiTemplatev10.Models
 {
     public class RoleMaster
     {

@@ -2,7 +2,7 @@ using System.Reflection;
 using Asp.Versioning.ApiExplorer;
 using Microsoft.OpenApi;
 
-namespace qr_kawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class OpenApiExtensions
     {

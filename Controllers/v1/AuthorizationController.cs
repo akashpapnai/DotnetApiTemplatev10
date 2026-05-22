@@ -1,12 +1,11 @@
 ﻿using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using qr_kawach.Models.Requests;
-using QrKawach.Interfaces.v1;
-using QrKawach.Models.Requests;
-using QrKawach.Models.Responses;
+using DotnetApiTemplatev10.Models.Requests;
+using DotnetApiTemplatev10.Interfaces.v1;
+using DotnetApiTemplatev10.Models.Responses;
 
-namespace QrKawach.Controllers.v1
+namespace DotnetApiTemplatev10.Controllers.v1
 {
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/[controller]")]

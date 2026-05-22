@@ -1,6 +1,6 @@
 using System;
 
-namespace QrKawach.Models.Responses;
+namespace DotnetApiTemplatev10.Models.Responses;
 
 public class SearchCustomerReviewsResponse
 {

@@ -3,9 +3,9 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using QrKawach.Configurations;
+using DotnetApiTemplatev10.Configurations;
 
-namespace qr_kawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class AuthenticationExtensions
     {

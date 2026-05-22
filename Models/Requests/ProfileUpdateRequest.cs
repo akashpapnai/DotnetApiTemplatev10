@@ -1,4 +1,4 @@
-namespace QrKawach.Models.Requests;
+namespace DotnetApiTemplatev10.Models.Requests;
 
 public class ProfileUpdateRequest
 {

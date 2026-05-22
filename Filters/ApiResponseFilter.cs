@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using qr_kawach.Models.Responses;
+using DotnetApiTemplatev10.Models.Responses;
 
-namespace qr_kawach.Filters
+namespace DotnetApiTemplatev10.Filters
 {
     public class ApiResponseFilter : IActionFilter
     {

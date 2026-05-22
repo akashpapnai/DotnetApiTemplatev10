@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace qr_kawach.Models.Requests
+namespace DotnetApiTemplatev10.Models.Requests
 {
     public class VerifyOTPRequest
     {

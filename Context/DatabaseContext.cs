@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using qr_kawach.Models;
-using QrKawach.Models;
+using DotnetApiTemplatev10.Models;
 
-namespace QrKawach.Context
+namespace DotnetApiTemplatev10.Context
 {
     public class DatabaseContext(DbContextOptions options) : DbContext(options)
     {

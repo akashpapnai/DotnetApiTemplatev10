@@ -1,4 +1,4 @@
-namespace qr_kawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class NumberExtensions
     {

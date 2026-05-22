@@ -1,21 +1,19 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using qr_kawach.Extensions;
-using qr_kawach.Models.Exceptions;
-using qr_kawach.Models.Requests;
-using QrKawach.Context;
-using QrKawach.Interfaces.v1;
-using QrKawach.Models;
-using QrKawach.Models.Requests;
-using QrKawach.Models.Responses;
+using DotnetApiTemplatev10.Models.Exceptions;
+using DotnetApiTemplatev10.Models.Requests;
+using DotnetApiTemplatev10.Context;
+using DotnetApiTemplatev10.Interfaces.v1;
+using DotnetApiTemplatev10.Models;
+using DotnetApiTemplatev10.Models.Responses;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using QrKawach.Configurations;
+using DotnetApiTemplatev10.Configurations;
 
-namespace QrKawach.Services.v1
+namespace DotnetApiTemplatev10.Services.v1
 {
     public class AuthorizedService(DatabaseContext dbContext, IOptions<JwtSettings> jwtOptions) : IAuthorizedService
     {

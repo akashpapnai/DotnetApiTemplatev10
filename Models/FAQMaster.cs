@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Pgvector;
 
-namespace QrKawach.Models;
+namespace DotnetApiTemplatev10.Models;
 
 public class FAQMaster
 {

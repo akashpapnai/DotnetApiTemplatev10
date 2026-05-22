@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace QrKawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class DateTimeExtensions
     {

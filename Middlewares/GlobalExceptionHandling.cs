@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using System.Net;
-using qr_kawach.Models.Responses;
-using qr_kawach.Models.Exceptions;
+using DotnetApiTemplatev10.Models.Responses;
+using DotnetApiTemplatev10.Models.Exceptions;
 
-namespace QrKawach.Middlewares;
+namespace DotnetApiTemplatev10.Middlewares;
 
 public class GlobalExceptionHandling : IExceptionHandler
 {

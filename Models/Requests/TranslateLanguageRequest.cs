@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace QrKawach.Models.Requests;
+namespace DotnetApiTemplatev10.Models.Requests;
 
 public class TranslateLanguageRequest
 {

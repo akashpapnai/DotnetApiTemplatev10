@@ -1,13 +1,12 @@
-global using QrKawach.Extensions;
+global using DotnetApiTemplatev10.Extensions;
 using Asp.Versioning;
 using Serilog;
 using Asp.Versioning.ApiExplorer;
 using Microsoft.EntityFrameworkCore;
-using qr_kawach.Extensions;
-using QrKawach.Context;
-using QrKawach.Middlewares;
-using qr_kawach.Filters;
-using QrKawach.Configurations;
+using DotnetApiTemplatev10.Context;
+using DotnetApiTemplatev10.Middlewares;
+using DotnetApiTemplatev10.Filters;
+using DotnetApiTemplatev10.Configurations;
 
 var builder = WebApplication.CreateBuilder(args);
 

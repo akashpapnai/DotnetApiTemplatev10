@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace QrKawach.Middlewares;
+namespace DotnetApiTemplatev10.Middlewares;
 
 public class RequestTimingMiddleware(RequestDelegate next, ILogger<RequestTimingMiddleware> logger)
 {

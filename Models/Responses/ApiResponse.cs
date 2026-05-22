@@ -1,4 +1,4 @@
-namespace qr_kawach.Models.Responses
+namespace DotnetApiTemplatev10.Models.Responses
 {
     public class ApiResponse<T>
     {

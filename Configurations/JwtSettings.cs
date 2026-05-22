@@ -1,4 +1,4 @@
-namespace QrKawach.Configurations
+namespace DotnetApiTemplatev10.Configurations
 {
     public class JwtSettings
     {

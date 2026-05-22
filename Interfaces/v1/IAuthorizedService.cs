@@ -1,9 +1,8 @@
-﻿using qr_kawach.Models.Requests;
-using QrKawach.Models;
-using QrKawach.Models.Requests;
-using QrKawach.Models.Responses;
+﻿using DotnetApiTemplatev10.Models.Requests;
+using DotnetApiTemplatev10.Models;
+using DotnetApiTemplatev10.Models.Responses;
 
-namespace QrKawach.Interfaces.v1
+namespace DotnetApiTemplatev10.Interfaces.v1
 {
     public interface IAuthorizedService
     {

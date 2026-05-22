@@ -3,7 +3,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace QrKawach.Extensions
+namespace DotnetApiTemplatev10.Extensions
 {
     public static class StringExtensions
     {

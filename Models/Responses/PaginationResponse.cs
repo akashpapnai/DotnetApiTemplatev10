@@ -1,4 +1,4 @@
-namespace QrKawach.Models.Responses;
+namespace DotnetApiTemplatev10.Models.Responses;
 
 public class PaginationResponse<T>(List<T> data, int pageNumber, int pageSize, int totalRecords)
 {
