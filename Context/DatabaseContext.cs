@@ -12,9 +12,6 @@ namespace DotnetApiTemplatev10.Context
         public DbSet<CountryMaster> CountryMaster { get; internal set; }
         public DbSet<StateMaster> StateMaster { get; internal set; }
         public DbSet<CityMaster> CityMaster { get; internal set; }
-        public DbSet<FAQMaster> FAQMaster { get; internal set; }
-        public DbSet<CustomerReviewMaster> CustomerReviewMaster { get; internal set; }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasPostgresExtension("vector");

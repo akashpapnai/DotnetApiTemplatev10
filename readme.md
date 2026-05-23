@@ -1,23 +1,23 @@
 <div align="center">
 
-<!-- Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a5f,100:0ea5e9&height=200&section=header&text=.NET%2010%20Auth%20Template&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Secure%20%7C%20Cookie-Based%20%7C%20Token%20Refresh%20Architecture&descAlignY=58&descSize=18" alt="banner"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a5f,100:0ea5e9&height=200&section=header&text=DotnetApiTemplatev10&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=.NET%2010%20%7C%20PostgreSQL%20%7C%20OTP-Based%20Auth%20%7C%20Cookie%20Tokens&descAlignY=58&descSize=17" alt="banner"/>
 
 <br/>
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF%20Core-Latest-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-13.0-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![API Versioning](https://img.shields.io/badge/API-Versioned-0ea5e9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Active-0ea5e9?style=for-the-badge)
 
 <br/>
 
-> **A production-ready .NET 10 Web API template** featuring a robust Authentication & Authorization system powered by short-lived Auth Tokens and long-lived Refresh Tokens — both securely managed via **HttpOnly cookies**.
+> **A production-ready .NET 10 Web API template** with OTP-based Authentication, cookie-managed Auth & Refresh Tokens, API versioning, and Entity Framework Core on PostgreSQL.
 
 <br/>
 
-[Features](#-features) · [Architecture](#-architecture) · [Getting Started](#-getting-started) · [API Reference](#-api-endpoints) · [Token Flow](#-token-flow) · [Roadmap](#-roadmap)
+[Features](#-features) · [Architecture](#-architecture) · [Auth Flow](#-auth--otp-flow) · [API Reference](#-api-reference) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap)
 
 </div>
 
@@ -25,84 +25,261 @@
 
 ## 📌 Overview
 
-This template is designed to be a **clean, scalable starting point** for any .NET 10 Web API project that requires authentication and authorization out of the box. Rather than reinventing the wheel every time, simply clone, configure, and build on top of a solid foundation.
+This template is a **clean, minimal, and extensible starting point** for any .NET 10 Web API. It ships with a fully working **OTP-based authentication system** — users log in or sign up via a mobile number, receive an OTP, verify it, and get issued both an **Auth Token** (short-lived) and a **Refresh Token** (long-lived), both set securely as **HttpOnly cookies** by the backend.
 
-The authentication system is built around a **dual-token strategy**:
-
-| Token | Lifespan | Storage | Purpose |
-|---|---|---|---|
-| **Auth Token** (Access) | Short-lived (e.g. 15 min) | HttpOnly Cookie | Authorizes API requests |
-| **Refresh Token** | Long-lived (e.g. 7–30 days) | HttpOnly Cookie | Issues new Auth Tokens silently |
-
-Both tokens are set **automatically by the backend** — the frontend never touches them directly. This removes the risk of XSS-based token theft from `localStorage` or `sessionStorage`.
+No token management on the frontend. No `localStorage`. No headers to set manually. The cookies handle everything automatically.
 
 ---
 
 ## ✨ Features
 
-- 🔐 **Cookie-Based Token Auth** — Auth & Refresh tokens live in secure HttpOnly cookies
-- ♻️ **Silent Token Refresh** — Expired auth tokens are refreshed automatically on the next request
-- 🧱 **Entity Framework Core** — Code-first approach with full migration support
-- 🧩 **Clean Architecture Ready** — Structured for easy extension (services, repos, DTOs)
-- 🛡️ **Authorization Middleware** — Role and policy-based access control baked in
-- ⚙️ **Minimal API / Controller Support** — Works with both API styles
-- 📦 **Dependency Injection** — All services registered cleanly at startup
-- 🌍 **Environment-Based Config** — `appsettings.json` + environment variable overrides
-- 📋 **Swagger / OpenAPI** — Documented and testable out of the box
+- 📱 **OTP-Based Authentication** — Login and SignUp via Mobile Number + OTP verification
+- 🔐 **HttpOnly Cookie Tokens** — `AuthToken` and `RefToken` set automatically by the server
+- ♻️ **Silent Token Refresh** — Expired `AuthToken` is silently renewed using `RefToken`
+- 🔢 **API Versioning** — Routes versioned under `/api/v1/` via `Asp.Versioning`
+- 🧱 **Entity Framework Core** — Code-first with full migration support on PostgreSQL
+- 🛡️ **JWT Authorization** — All protected endpoints require a valid `AuthToken` cookie
+- 👤 **Profile Management** — Get and update profile details for authenticated users
+- ⚙️ **Clean Interface Pattern** — Business logic abstracted behind `IAuthorizedService`
+- 🌐 **HTTPS-Aware Cookies** — `Secure` and `SameSite` flags set dynamically based on the request context
+- 🧩 **Extension Methods** — Modular service registration and helper utilities
+- 🚦 **Global Exception Handling** — Centralized error handling middleware
+- ⏱️ **Request Timing Middleware** — Logs request duration for performance monitoring
+- 🔍 **API Response Filter** — Unified response shaping via action filters
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-📦 YourProjectName
- ┣ 📂 src
- ┃ ┣ 📂 API                  → Controllers / Minimal API endpoints
- ┃ ┃ ┣ 📂 Controllers
- ┃ ┃ ┗ 📂 Middleware          → Token validation, error handling
- ┃ ┣ 📂 Application           → Business logic, DTOs, interfaces
- ┃ ┃ ┣ 📂 Auth
- ┃ ┃ ┗ 📂 Common
- ┃ ┣ 📂 Domain                → Entities, enums, domain events
- ┃ ┃ ┗ 📂 Entities
- ┃ ┗ 📂 Infrastructure        → EF Core, repositories, token services
- ┃   ┣ 📂 Data
- ┃   ┃ ┣ 📂 Migrations
- ┃   ┃ ┗ 📜 AppDbContext.cs
- ┃   ┗ 📂 Services
- ┃     ┣ 📜 TokenService.cs
- ┃     ┗ 📜 AuthService.cs
- ┣ 📜 appsettings.json
- ┣ 📜 appsettings.Development.json
- ┗ 📜 Program.cs
+📦 DotnetApiTemplatev10
+ ┣ 📂 Configurations
+ ┃ ┗ 📜 JwtSettings.cs                     → JWT config binding model
+ ┣ 📂 Context
+ ┃ ┗ 📜 DatabaseContext.cs                 → EF Core DbContext
+ ┣ 📂 Controllers
+ ┃ ┗ 📂 v1
+ ┃   ┗ 📜 AuthorizationController.cs       → All auth & profile endpoints
+ ┣ 📂 Extensions
+ ┃ ┣ 📜 AuthenticationExtensions.cs        → JWT auth setup
+ ┃ ┣ 📜 DateTimeExtensions.cs              → DateTime helper methods
+ ┃ ┣ 📜 NumberExtensions.cs                → Numeric helper methods
+ ┃ ┣ 📜 OpenApiExtensions.cs               → Swagger/OpenAPI configuration
+ ┃ ┣ 📜 ServiceCollectionExtensions.cs     → DI registration helpers
+ ┃ ┗ 📜 StringExtensions.cs                → String helper methods
+ ┣ 📂 Filters
+ ┃ ┗ 📜 ApiResponseFilter.cs               → Unified API response shaping
+ ┣ 📂 Interfaces
+ ┃ ┗ 📂 v1
+ ┃   ┗ 📜 IAuthorizedService.cs            → Service contract
+ ┣ 📂 Logs                                 → Runtime log output directory
+ ┣ 📂 Middlewares
+ ┃ ┣ 📜 GlobalExceptionHandling.cs         → Centralized exception handler
+ ┃ ┗ 📜 RequestTimingMiddleware.cs         → Request duration logging
+ ┣ 📂 Models
+ ┃ ┣ 📂 Exceptions                         → Custom exception types
+ ┃ ┣ 📂 Requests
+ ┃ ┃ ┣ 📜 LoginRequest.cs                  → { MobileNumber }
+ ┃ ┃ ┣ 📜 SignUpRequest.cs                 → { MobileNumber, ... }
+ ┃ ┃ ┣ 📜 VerifyOTPRequest.cs              → { MobileNumber, OTP }
+ ┃ ┃ ┗ 📜 ProfileUpdateRequest.cs          → Profile fields
+ ┃ ┣ 📂 Responses
+ ┃ ┃ ┗ 📜 ProfileDetailsResponse.cs        → Profile data model
+ ┃ ┣ 📜 CityMaster.cs
+ ┃ ┣ 📜 CountryMaster.cs
+ ┃ ┣ 📜 GenderMaster.cs
+ ┃ ┣ 📜 LoginMaster.cs
+ ┃ ┣ 📜 RefreshToken.cs
+ ┃ ┣ 📜 RoleMaster.cs
+ ┃ ┗ 📜 StateMaster.cs
+ ┣ 📂 Services                             → IAuthorizedService implementation
+ ┣ 📜 .gitignore
+ ┣ 📜 appsettings.json                     → Config: DB, JWT, etc.
+ ┗ 📜 Program.cs                           → App bootstrap & DI registration
 ```
 
 ---
 
-## 🔄 Token Flow
+## 🔄 Auth & OTP Flow
 
 ```
-┌─────────────┐         POST /auth/login          ┌─────────────────────┐
-│             │ ───────────────────────────────►  │                     │
-│   Client    │                                   │    Auth API         │
-│  (Browser / │ ◄───────────────────────────────  │                     │
-│   Mobile)   │  Set-Cookie: authToken (15min)    │  Validates creds    │
-│             │  Set-Cookie: refreshToken (7d)    │  Issues both tokens │
-└─────────────┘                                   └─────────────────────┘
-       │
-       │  [Auth Token expires]
-       │
+┌──────────────┐    POST /Login or /SignUp     ┌──────────────────────┐
+│              │ ─────────────────────────►    │                      │
+│    Client    │   { MobileNumber }            │   Authorization      │
+│              │ ◄─────────────────────────    │   Controller         │
+│              │   { Authorized: true,         │                      │
+│              │     OTP: "123456" }           │   Generates OTP,     │
+└──────────────┘                               │   stores it in DB    │
+       │                                       └──────────────────────┘
+       │  [User submits OTP]
        ▼
-┌─────────────┐        POST /auth/refresh          ┌─────────────────────┐
-│             │ ───────────────────────────────►  │                     │
-│   Client    │  Cookie: refreshToken (auto-sent) │    Auth API         │
-│             │ ◄───────────────────────────────  │                     │
-│             │  Set-Cookie: authToken (new 15min)│  Validates refresh  │
-└─────────────┘                                   │  Issues new tokens  │
-                                                  └─────────────────────┘
+┌──────────────┐    POST /VerifyOTP            ┌──────────────────────┐
+│              │ ─────────────────────────►    │                      │
+│    Client    │   { MobileNumber, OTP }       │   Validates OTP      │
+│              │ ◄─────────────────────────    │   Issues tokens      │
+│              │   { Authorized: true }        │                      │
+│              │   + Set-Cookie: AuthToken     └──────────────────────┘
+│              │   + Set-Cookie: RefToken
+└──────────────┘
+       │
+       │  [AuthToken expires, auto-call on next request]
+       ▼
+┌──────────────┐    POST /RefreshToken         ┌──────────────────────┐
+│              │ ─────────────────────────►    │                      │
+│    Client    │   Cookie: RefToken (auto)     │   Validates RefToken │
+│              │ ◄─────────────────────────    │   Issues new         │
+│              │   + Set-Cookie: AuthToken     │   AuthToken          │
+└──────────────┘     (new short-lived)         └──────────────────────┘
 ```
 
-> **Key Design Decision:** Since cookies are sent automatically by the browser, the client-side code requires **zero token management** logic — no storing, attaching headers, or refreshing manually.
+---
+
+## 🍪 Cookie Behaviour
+
+Both tokens are set as **HttpOnly cookies** — never accessible via JavaScript.
+
+| Cookie | Lifespan | Flag: HttpOnly | Flag: Secure | SameSite |
+|--------|----------|---------------|--------------|----------|
+| `AuthToken` | Short-lived | ✅ | ✅ (HTTPS only) | `None` (HTTPS) / `Lax` (HTTP) |
+| `RefToken` | Long-lived | ✅ | ✅ (HTTPS only) | `None` (HTTPS) / `Lax` (HTTP) |
+
+> Expiry is set using **Unix epoch milliseconds**, giving precise token lifetime control.
+
+---
+
+## 📡 API Reference
+
+**Base URL:** `/api/v1/Authorization`
+
+All endpoints are under `AuthorizationController` with `[ApiVersion("1.0")]`.
+
+---
+
+### 🔓 Public Endpoints (No Auth Required)
+
+#### `POST /api/v1/Authorization/Login`
+Initiate login for an existing user. Returns an OTP.
+
+**Request Body:**
+```json
+{
+  "mobileNumber": "9876543210"
+}
+```
+**Response `200 OK`:**
+```json
+{
+  "authorized": true,
+  "otp": "483920"
+}
+```
+**Response `400 Bad Request`:** User not found.
+
+---
+
+#### `POST /api/v1/Authorization/SignUp`
+Register a new user. Returns an OTP for verification.
+
+**Request Body:**
+```json
+{
+  "mobileNumber": "9876543210"
+}
+```
+**Response `200 OK`:**
+```json
+{
+  "authorized": true,
+  "mobileNumber": "9876543210",
+  "otp": "193847"
+}
+```
+
+---
+
+#### `POST /api/v1/Authorization/VerifyOTP`
+Verify the OTP. On success, sets `AuthToken` and `RefToken` as HttpOnly cookies.
+
+**Request Body:**
+```json
+{
+  "mobileNumber": "9876543210",
+  "otp": "483920"
+}
+```
+**Response `200 OK`:**
+```json
+{
+  "authorized": true
+}
+```
+> + `Set-Cookie: AuthToken=...; HttpOnly; Secure; SameSite=None`
+> + `Set-Cookie: RefToken=...; HttpOnly; Secure; SameSite=None`
+
+**Response `401 Unauthorized`:** OTP expired or invalid.
+
+---
+
+#### `POST /api/v1/Authorization/RefreshToken` 🔴 Critical
+Silently refreshes the `AuthToken` using the `RefToken` cookie. Called automatically when the auth token expires.
+
+> No request body. `RefToken` cookie is sent automatically by the browser.
+
+**Response `200 OK`:**
+> + `Set-Cookie: AuthToken=...; HttpOnly` (new short-lived token)
+
+**Response `500`:** Token not found or invalid.
+
+---
+
+### 🔒 Protected Endpoints (Auth Token Required)
+
+#### `POST /api/v1/Authorization/LogOut`
+Logs out the current user. Clears both `AuthToken` and `RefToken` cookies.
+
+**Response `200 OK`:**
+```json
+"Logged out successfully"
+```
+**Response `400 Bad Request`:**
+```json
+"Couldn't Log Out. Something went wrong"
+```
+
+---
+
+#### `GET /api/v1/Authorization/GetProfileDetails`
+Returns profile details of the currently authenticated user. User identity is resolved from the `UserId` claim in the `AuthToken`.
+
+**Response `200 OK`:**
+```json
+{
+  "userId": 1,
+  "name": "John Doe",
+  "mobileNumber": "9876543210"
+}
+```
+**Response `401 Unauthorized`:** Invalid or missing token.
+
+---
+
+#### `PUT /api/v1/Authorization/ProfileUpdate`
+Updates profile information for the currently authenticated user.
+
+**Request Body:**
+```json
+{
+  "name": "John Updated"
+}
+```
+**Response `200 OK`:**
+```json
+"Profile Updated Successfully"
+```
+**Response `400 Bad Request`:**
+```json
+"Couldn't update profile. Something went wrong"
+```
 
 ---
 
@@ -111,257 +288,147 @@ Both tokens are set **automatically by the backend** — the frontend never touc
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- A relational database (SQL Server / PostgreSQL / SQLite)
-- Optional: [Docker](https://www.docker.com/) for containerized DB
+- [PostgreSQL](https://www.postgresql.org/download/) (v14+ recommended)
+- Optional: [Docker](https://www.docker.com/) for a quick local DB
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/akashpapnai/DotnetApiTemplatev10.git
+cd DotnetApiTemplatev10
 ```
 
 ### 2. Configure the Application
 
-Update `appsettings.Development.json` with your settings:
+Update `appsettings.json` (or `appsettings.Development.json`):
 
 ```json
 {
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Database=AuthTemplateDb;Trusted_Connection=True;"
+    "PostgresKawachDB": "YourPostgresConnectionString",
+    "RedisDB": "localhost:6379,allowAdmin=true"
   },
-  "JwtSettings": {
-    "SecretKey": "your-super-secret-key-min-32-chars",
-    "AuthTokenExpiryMinutes": 15,
-    "RefreshTokenExpiryDays": 7,
-    "Issuer": "YourApp",
-    "Audience": "YourAppUsers"
-  },
-  "CookieSettings": {
-    "HttpOnly": true,
-    "Secure": true,
-    "SameSite": "Strict"
+  "Jwt": {
+    "Issuer": "akashpapnai@gmail.com",
+    "Audience": "akashpapnai@gmail.com",
+    "Key": "YOUR-JWT-SECRET-KEY",
+    "ExpirationInMinutes": 5,
+    "RefreshTokenExpirationInDays": 90
   }
 }
 ```
 
-### 3. Apply Database Migrations
+### 3. Set Up PostgreSQL
+
+Using Docker (quickest option):
+
+```bash
+docker run --name dotnet-template-db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=yourpassword \
+  -e POSTGRES_DB=dotnet_template_db \
+  -p 5432:5432 \
+  -d postgres:latest
+```
+
+Or create the database manually in psql:
+
+```sql
+CREATE DATABASE dotnet_template_db;
+```
+
+### 4. Apply Migrations
 
 ```bash
 dotnet ef database update
 ```
 
-Or if starting fresh:
+Starting fresh? Add the initial migration first:
 
 ```bash
 dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
-### 4. Run the Application
+### 5. Run the Application
 
 ```bash
 dotnet run
 ```
 
-The API will be available at:
-- **HTTP**: `http://localhost:5000`
-- **HTTPS**: `https://localhost:5001`
-- **Swagger UI**: `https://localhost:5001/swagger`
-
----
-
-## 📡 API Endpoints
-
-### 🔓 Auth — `/api/auth`
-
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| `POST` | `/api/auth/register` | Register a new user | ❌ |
-| `POST` | `/api/auth/login` | Login and receive token cookies | ❌ |
-| `POST` | `/api/auth/refresh` | Refresh auth token using refresh cookie | ❌ |
-| `POST` | `/api/auth/logout` | Clear auth cookies | ✅ |
-| `GET` | `/api/auth/me` | Get current authenticated user info | ✅ |
-
----
-
-### Register
-
-**`POST /api/auth/register`**
-
-```json
-// Request Body
-{
-  "username": "john_doe",
-  "email": "john@example.com",
-  "password": "SecurePass@123"
-}
-```
-
-```json
-// Response 201 Created
-{
-  "message": "User registered successfully.",
-  "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-}
-```
-
----
-
-### Login
-
-**`POST /api/auth/login`**
-
-```json
-// Request Body
-{
-  "email": "john@example.com",
-  "password": "SecurePass@123"
-}
-```
-
-```json
-// Response 200 OK
-{
-  "message": "Login successful.",
-  "user": {
-    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "username": "john_doe",
-    "email": "john@example.com"
-  }
-}
-// + Set-Cookie: authToken=...; HttpOnly; Secure; SameSite=Strict
-// + Set-Cookie: refreshToken=...; HttpOnly; Secure; SameSite=Strict
-```
-
----
-
-### Refresh Token
-
-**`POST /api/auth/refresh`**
-
-> No request body needed. The `refreshToken` cookie is sent automatically by the browser.
-
-```json
-// Response 200 OK
-{
-  "message": "Token refreshed successfully."
-}
-// + Set-Cookie: authToken=...; (new short-lived token)
-```
-
----
-
-### Logout
-
-**`POST /api/auth/logout`**
-
-```json
-// Response 200 OK
-{
-  "message": "Logged out successfully."
-}
-// Clears both authToken and refreshToken cookies
-```
-
----
-
-## 🗃️ Database Schema
-
-### `Users` Table
-
-| Column | Type | Notes |
-|--------|------|-------|
-| `Id` | `GUID` | Primary Key |
-| `Username` | `string` | Unique |
-| `Email` | `string` | Unique, required |
-| `PasswordHash` | `string` | BCrypt hashed |
-| `CreatedAt` | `DateTime` | UTC |
-| `UpdatedAt` | `DateTime` | UTC |
-
-### `RefreshTokens` Table
-
-| Column | Type | Notes |
-|--------|------|-------|
-| `Id` | `GUID` | Primary Key |
-| `UserId` | `GUID` | Foreign Key → Users |
-| `Token` | `string` | Hashed token value |
-| `ExpiresAt` | `DateTime` | UTC |
-| `IsRevoked` | `bool` | Defaults to false |
-| `CreatedAt` | `DateTime` | UTC |
-
----
-
-## 🛡️ Security Highlights
-
-- 🔒 **HttpOnly Cookies** — Tokens are inaccessible via JavaScript, mitigating XSS attacks
-- 🔒 **Secure Flag** — Cookies only transmitted over HTTPS in production
-- 🔒 **SameSite=Strict** — Prevents CSRF attacks by blocking cross-site cookie sending
-- 🔒 **Refresh Token Rotation** — Each refresh issues a new refresh token and invalidates the old one
-- 🔒 **Password Hashing** — BCrypt with salt rounds for secure password storage
-- 🔒 **Token Revocation** — Refresh tokens stored in DB allowing server-side invalidation
+| | URL                              |
+|---|----------------------------------|
+| HTTP | `http://localhost:5031`          |
+| HTTPS | `https://localhost:7146`         |
+| Swagger UI | `https://localhost:5001/swagger` |
 
 ---
 
 ## ⚙️ Tech Stack
 
 | Layer | Technology |
-|-------|------------|
-| Framework | .NET 10 / ASP.NET Core |
-| ORM | Entity Framework Core (Code-First) |
+|---|---|
+| Framework | ASP.NET Core (.NET 10) |
+| Language | C# 13 |
+| ORM | Entity Framework Core |
+| Database | PostgreSQL |
+| DB Driver | Npgsql EF Core Provider |
 | Auth | JWT Bearer + HttpOnly Cookies |
-| Password Hashing | BCrypt.Net |
+| API Versioning | `Asp.Versioning` |
 | API Docs | Swagger / Swashbuckle |
-| Database | SQL Server / PostgreSQL / SQLite |
 
 ---
 
-## 📁 Key Files
+## 🛡️ Security Design
 
-```bash
-Program.cs                        # App bootstrap, service registration
-Infrastructure/Data/AppDbContext  # EF Core DbContext
-Infrastructure/Services/
-  ├── TokenService.cs             # JWT generation & validation
-  └── AuthService.cs              # Register, Login, Refresh logic
-API/Controllers/AuthController.cs # Auth HTTP endpoints
-Domain/Entities/
-  ├── User.cs                     # User entity
-  └── RefreshToken.cs             # Refresh token entity
-```
+- **HttpOnly Cookies** — `AuthToken` and `RefToken` are never accessible via JavaScript, fully protecting against XSS token theft
+- **Dynamic Secure Flag** — `Secure=true` is set only when the request is over HTTPS, making local development frictionless
+- **Dynamic SameSite** — `SameSite=None` for HTTPS (cross-origin safe), `SameSite=Lax` for HTTP (local dev)
+- **Epoch-based Expiry** — Token expiry set via Unix milliseconds for precise lifetime control
+- **Claim-based Identity** — `UserId` is extracted directly from the JWT claim inside the token, never from the request body
+- **Server-side Token Revocation** — Refresh tokens stored in DB; logout invalidates them immediately
+- **Global Exception Handling** — `GlobalExceptionHandling` middleware prevents sensitive stack traces from leaking to clients
+- **Request Timing** — `RequestTimingMiddleware` enables performance monitoring and anomaly detection
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] User Registration & Login
-- [x] Auth Token (short-lived, HttpOnly cookie)
-- [x] Refresh Token (long-lived, HttpOnly cookie)
-- [x] Token Rotation on Refresh
-- [x] Logout with cookie clearing
-- [x] Entity Framework Core with migrations
+- [x] OTP-based Login & SignUp (Mobile Number)
+- [x] OTP Verification with Auth + Refresh token issuance
+- [x] HttpOnly cookie token management
+- [x] Silent token refresh via `RefToken` cookie
+- [x] Secure logout with cookie clearing
+- [x] Profile view & update endpoints
+- [x] API Versioning (`v1`)
+- [x] Entity Framework Core + PostgreSQL
+- [x] Global Exception Handling Middleware
+- [x] Request Timing Middleware
+- [x] API Response Filter
+- [x] Extension Methods (Auth, DateTime, Number, OpenApi, ServiceCollection, String)
+- [ ] Email-based Login / SignUp
 - [ ] Role-based Authorization (Admin / User)
-- [ ] Email Verification on Registration
-- [ ] Forgot Password / Reset Password flow
-- [ ] Two-Factor Authentication (2FA)
-- [ ] Rate Limiting on Auth endpoints
-- [ ] Audit Logging
-- [ ] Docker + docker-compose support
+- [ ] Rate limiting on OTP endpoints
+- [ ] OTP expiry configuration via `appsettings`
 - [ ] Unit & Integration Tests
+- [ ] Docker + `docker-compose` support
+- [ ] CI/CD pipeline (GitHub Actions)
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how to get started:
-
 1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Commit your changes: `git commit -m "feat: add your feature"`
-4. Push to the branch: `git push origin feature/your-feature-name`
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: describe your change"`
+4. Push: `git push origin feature/your-feature`
 5. Open a Pull Request
-
-Please follow the existing code style and add relevant tests where applicable.
 
 ---
 
@@ -373,7 +440,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 <div align="center">
 
-Made with ❤️ using **.NET 10**
+Built with ❤️ using **.NET 10** · [GitHub](https://github.com/akashpapnai/DotnetApiTemplatev10)
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,50:1e3a5f,100:0f172a&height=100&section=footer" alt="footer"/>
 
